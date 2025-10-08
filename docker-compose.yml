@@ -1,0 +1,31 @@
+services:
+  tux:
+    build:
+      context: .
+      dockerfile: Dockerfile.tux
+    stdin_open: true
+    restart: on-failure
+    environment:
+      - DATA_DIR=/app/var
+      - TZ=America/Los_Angeles
+      - OLLAMA_HOST=host.docker.internal
+    tty: true
+    volumes:
+      - ./var:/app/var
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  cron:
+    build:
+      context: .
+      dockerfile: Dockerfile.cron
+    stdin_open: true
+    restart: on-failure
+    environment:
+      - DATA_DIR=/app/var
+      - TZ=America/Los_Angeles
+      - OLLAMA_HOST=host.docker.internal
+    tty: true
+    volumes:
+      - ./var:/app/var
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
